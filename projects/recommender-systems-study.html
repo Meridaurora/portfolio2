@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recommender Systems Study — Zerda Yıldırım</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #F0E6DF;
+  --cream:     #FAF4EE;
+  --white:     #FEFCFA;
+  --rose:      #C87B8A;
+  --rose-dark: #7D3347;
+  --olive:     #454D3C;
+  --olive-mid: #626B53;
+  --muted:     #6E5550;
+  --ink:       #1A110E;
+  --gold:      #C49428;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 4rem 1.5rem 5rem;
+  min-height: 100vh;
+}
+.page { max-width: 960px; margin: 0 auto; }
+
+/* Back link */
+.back {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600;
+  color:var(--rose-dark); text-decoration:none;
+  border:1.5px solid var(--rose-dark); padding:.48rem 1.1rem;
+  margin-bottom:2.5rem; transition:all .3s;
+}
+.back:hover { background:var(--rose-dark); color:var(--cream); }
+
+/* Hero block */
+.ph {
+  background:var(--cream);
+  border-left:5px solid var(--rose-dark);
+  padding:2.5rem;
+  margin-bottom:1.5rem;
+  box-shadow:8px 8px 0 rgba(125,51,71,.15);
+  position:relative; overflow:hidden;
+}
+.ph::after {
+  content:'✦'; position:absolute; top:1.2rem; right:1.4rem;
+  font-size:1.1rem; color:var(--rose); opacity:.3;
+}
+.ph-label {
+  font-size:.6rem; letter-spacing:.26em; text-transform:uppercase; font-weight:600;
+  color:var(--rose); margin-bottom:.7rem;
+}
+.ph h1 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(1.8rem,4vw,2.8rem); font-weight:600; font-style:italic;
+  color:var(--rose-dark); line-height:1.05; letter-spacing:.01em; margin-bottom:1rem;
+}
+.ph p { font-size:1.05rem; line-height:1.8; color:var(--muted); font-weight:300; max-width:740px; }
+
+.tag-row { display:flex; flex-wrap:wrap; gap:.42rem; margin-top:1.3rem; }
+.tag-row span {
+  font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; font-weight:500;
+  padding:.28rem .65rem; border:1px solid var(--rose-dark); color:var(--rose-dark);
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: rgba(196,148,40,.08);
+  border-left:4px solid var(--gold);
+  padding:1.4rem 1.8rem;
+  margin-bottom:1.5rem;
+  font-size:.9rem; line-height:1.75; color:var(--muted); font-weight:300;
+  font-style:italic;
+}
+.disclaimer strong { color:var(--gold); font-style:normal; font-weight:600; }
+
+/* Section cards */
+.sc {
+  background:var(--white);
+  border-left:4px solid var(--rose);
+  padding:2rem;
+  margin-bottom:1.3rem;
+  box-shadow:4px 4px 0 rgba(200,123,138,.18);
+  transition:transform .3s ease;
+}
+.sc:hover { transform:translateY(-4px); }
+.sc.olive { border-left-color:var(--olive); }
+.sc.olive h2 { color:var(--olive); }
+.sc.gold  { border-left-color:var(--gold); }
+.sc.gold  h2 { color:var(--gold); }
+
+.sc h2 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.3rem; font-weight:600; font-style:italic;
+  color:var(--rose-dark);
+  margin-bottom:.9rem; letter-spacing:.01em;
+}
+.sc p, .sc li {
+  font-size:.97rem; line-height:1.78; color:var(--muted); font-weight:300;
+}
+.sc ul { padding-left:1.2rem; }
+.sc li { margin-bottom:.4rem; }
+.sc p + p { margin-top:.8rem; }
+
+/* Comparison table */
+.comp-table {
+  width:100%; border-collapse:collapse; margin-top:1rem; font-size:.88rem;
+}
+.comp-table th {
+  background:var(--rose-dark); color:var(--cream);
+  padding:.6rem 1rem; text-align:left;
+  font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600;
+}
+.comp-table td {
+  padding:.55rem 1rem; border-bottom:1px solid rgba(200,123,138,.15);
+  color:var(--muted); font-weight:300;
+}
+.comp-table tr:nth-child(even) td { background:rgba(200,123,138,.05); }
+.comp-table td:first-child { font-weight:500; color:var(--ink); }
+
+/* Methods grid */
+.methods-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-top:1rem;
+}
+.method-card {
+  background:var(--cream);
+  border-top:3px solid var(--rose);
+  padding:1.2rem;
+  box-shadow:3px 3px 0 rgba(200,123,138,.12);
+}
+.method-card.m2 { border-top-color:var(--olive); }
+.method-card h3 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1rem; font-weight:600; font-style:italic;
+  color:var(--rose-dark); margin-bottom:.5rem;
+}
+.method-card.m2 h3 { color:var(--olive); }
+.method-card p { font-size:.85rem; line-height:1.65; color:var(--muted); font-weight:300; }
+
+@media (max-width:600px) {
+  body { padding:2.5rem 1rem 4rem; }
+  .ph, .sc { padding:1.5rem; }
+  .methods-grid { grid-template-columns:1fr; }
+  .comp-table { font-size:.78rem; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <a href="../index.html#highlights" class="back">← Back to Portfolio</a>
+
+  <!-- Hero -->
+  <div class="ph">
+    <div class="ph-label">Academic Research · Course Project</div>
+    <h1>Threshold-Based ESVD Selection<br>on MovieLens 100K</h1>
+    <p>A group course project exploring how threshold-based user and item selection can improve
+    the density-coverage trade-off in collaborative filtering recommender systems. Built on the
+    Enhanced SVD (ESVD) framework, the study compares a fixed Top-3 selection strategy against
+    a proposed threshold-based approach using the MovieLens 100K dataset.</p>
+    <div class="tag-row">
+      <span>Recommender Systems</span>
+      <span>Collaborative Filtering</span>
+      <span>ESVD</span>
+      <span>SVD</span>
+      <span>MovieLens</span>
+      <span>Data Mining</span>
+      <span>RMSE</span>
+    </div>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    <strong>Academic Note —</strong> This is a student course project conducted for learning
+    and academic purposes only. The implementation focuses on the ESVD selection stage and
+    does not include full SVD prediction, train-test splitting, or RMSE calculation. All results
+    are preliminary progress report findings, not claims of production-level performance.
+    This work does not represent an original published paper.
+  </div>
+
+  <!-- Overview -->
+  <div class="sc">
+    <h2>Overview</h2>
+    <p>Collaborative filtering recommender systems rely on user-item rating matrices to generate
+    predictions. In real datasets, these matrices are extremely sparse — MovieLens 100K has only
+    ~6.3% density across 943 users and 1,682 movies. This sparsity makes it harder for matrix
+    factorization methods to learn reliable patterns.</p>
+    <p>The ESVD model (Enhanced SVD) addresses this by forming a denser sub-matrix from the most
+    popular items and most active users, then pre-estimating missing values before final model
+    training. This project explores whether replacing the fixed Top-N selection rule with a
+    threshold-based approach leads to better dataset coverage.</p>
+  </div>
+
+  <!-- Reference Paper -->
+  <div class="sc gold">
+    <h2>Reference Paper</h2>
+    <p>This project is based on and extends the following original work:</p>
+    <p style="margin-top:.8rem;">
+      <strong style="color:var(--rose-dark);">Matrix Factorization with Rating Completion: An Enhanced SVD Model for Collaborative Filtering Recommender Systems</strong><br>
+      <span style="font-size:.9rem;">Xin Guan, Chang-Tsun Li, Yu Guan — IEEE Access, 2017</span><br>
+      <span style="font-size:.85rem; opacity:.75;">DOI: 10.1109/ACCESS.2017.2772226</span>
+    </p>
+  </div>
+
+  <!-- Two Methods -->
+  <div class="sc olive">
+    <h2>Compared Methods</h2>
+    <div class="methods-grid">
+      <div class="method-card">
+        <h3>Original ESVD — Fixed Top-3</h3>
+        <p>Selects exactly the 3 most popular items and 3 most active users. Creates a tiny 3×3
+        sub-matrix. Very dense (77.8%) but covers only 0.2% of items and 0.3% of users.</p>
+      </div>
+      <div class="method-card m2">
+        <h3>Proposed — Threshold-Based</h3>
+        <p>Selects all items with ≥50 ratings and all users with ≥50 ratings. Creates a 568×603
+        sub-matrix. Lower density (21.5%) but covers 35.9% of items and 60.2% of users.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Table -->
+  <div class="sc">
+    <h2>Results — Density vs. Coverage Trade-off</h2>
+    <p>The two methods were compared across four selection-stage metrics on MovieLens 100K:</p>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Original ESVD (Top-3)</th>
+          <th>Threshold-Based ESVD</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Selected Items</td><td>3</td><td>603</td></tr>
+        <tr><td>Selected Users</td><td>3</td><td>568</td></tr>
+        <tr><td>Sub-matrix Size</td><td>3 × 3 = 9</td><td>568 × 603 = 342,504</td></tr>
+        <tr><td>Sub-matrix Density</td><td>77.8%</td><td>21.5%</td></tr>
+        <tr><td>Item Coverage</td><td>0.2%</td><td>35.9%</td></tr>
+        <tr><td>User Coverage</td><td>0.3%</td><td>60.2%</td></tr>
+        <tr><td>Size Coverage (vs. full matrix)</td><td>~0.0%</td><td>21.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Dataset -->
+  <div class="sc">
+    <h2>Dataset & Implementation</h2>
+    <ul>
+      <li>Dataset: MovieLens 100K — 943 users, 1,682 movies, 100,000 ratings</li>
+      <li>Full matrix density: ~6.3% (highly sparse)</li>
+      <li>Item threshold: ≥50 ratings to be selected</li>
+      <li>User threshold: ≥50 rated movies to be selected</li>
+      <li>Libraries: pandas, numpy, matplotlib, pathlib, urllib, zipfile</li>
+      <li>Output: comparison bar chart and selection-stage metrics table</li>
+    </ul>
+    <p style="margin-top:1rem;">Note: This implementation covers the selection stage only. Full ESVD rating completion,
+    SVD prediction, train-test splitting, and RMSE calculation are not included in this progress report.</p>
+  </div>
+
+  <!-- Conclusion -->
+  <div class="sc gold">
+    <h2>Conclusion</h2>
+    <p>The fixed Top-3 method produces a very small, dense sub-matrix but ignores almost all
+    users and movies in the dataset. The threshold-based approach trades some density for
+    significantly broader coverage — selecting 60.2% of users and 35.9% of items.</p>
+    <p>This demonstrates the core density-coverage trade-off in ESVD selection. Future work
+    could extend this by implementing the full ESVD rating completion pipeline and measuring
+    RMSE improvement over baseline RSVD.</p>
+  </div>
+
+</main>
+</body>
+</html>
